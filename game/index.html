@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOWEL VAULT — Crack the Consonant Skeleton</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="vault-app">
+    <!-- TITLE / HOW-TO-PLAY SCREEN -->
+    <section id="screen-title" class="screen active">
+      <div class="title-card">
+        <div class="title-hero">
+          <div class="vault-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="vault-svg">
+              <circle cx="60" cy="60" r="54" fill="#0f1c38" stroke="#f5b82e" stroke-width="5"/>
+              <circle cx="60" cy="60" r="42" fill="#091124" stroke="#334c7d" stroke-width="2" stroke-dasharray="6 4"/>
+              <circle cx="60" cy="60" r="22" fill="#16274d" stroke="#f5b82e" stroke-width="3"/>
+              <line x1="60" y1="26" x2="60" y2="94" stroke="#f5b82e" stroke-width="3" stroke-linecap="round"/>
+              <line x1="26" y1="60" x2="94" y2="60" stroke="#f5b82e" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="9" fill="#f5b82e"/>
+            </svg>
+          </div>
+          <div class="title-heading">
+            <div class="kicker">ORIGINAL WORDPLAY PUZZLE</div>
+            <h1>VOWEL VAULT</h1>
+            <p class="subtitle">A mischievous vault stole every vowel (<strong>A E I O U</strong>). Crack the consonant skeleton before the timer runs out!</p>
+          </div>
+        </div>
+
+        <div class="example-strip">
+          <div class="ex-step">
+            <span class="ex-label">1. SKELETON + CLUE</span>
+            <div class="ex-tiles">
+              <span class="ex-t">B</span><span class="ex-t slot">_</span><span class="ex-t">N</span><span class="ex-t slot">_</span><span class="ex-t">N</span><span class="ex-t slot">_</span>
+            </div>
+            <span class="ex-clue">"Curved yellow fruit you peel" · FOOD</span>
+          </div>
+          <div class="ex-arrow">→</div>
+          <div class="ex-step">
+            <span class="ex-label">2. TYPE FULL WORD</span>
+            <div class="ex-tiles">
+              <span class="ex-t ans">B</span><span class="ex-t ans">A</span><span class="ex-t ans">N</span><span class="ex-t ans">A</span><span class="ex-t ans">N</span><span class="ex-t ans">A</span>
+            </div>
+            <span class="ex-clue">Press ENTER or click CRACK IT</span>
+          </div>
+          <div class="ex-arrow">→</div>
+          <div class="ex-step">
+            <span class="ex-label">3. CRACK &amp; MULTIPLY</span>
+            <div class="ex-badge-win">★ CRACKED! +168 PTS</div>
+            <span class="ex-clue">Fast cracks boost Streak up to ×5</span>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h3>1. CRACK THE SKELETON</h3>
+            <p>Consonants are locked in place; every vowel is missing. Use the clue &amp; category to type the full word.</p>
+          </div>
+          <div class="rule-card">
+            <h3>2. STREAKS &amp; GOLDEN WORDS</h3>
+            <p>Consecutive cracks build up to a <strong>×5 Streak</strong>. Every 5th word is a <strong>★ Golden Word</strong> worth <strong>2× points + 1 Free Hint</strong>.</p>
+          </div>
+          <div class="rule-card">
+            <h3>3. 3 VAULT LOCKS</h3>
+            <p>Wrong full guesses or timeouts cost a Vault Lock and reset your streak. Stuck? Reveal a vowel for <strong>-15 pts</strong> (max 2/word).</p>
+          </div>
+        </div>
+
+        <div class="title-footer">
+          <div class="controls-strip">
+            <span><strong>A–Z</strong> Type</span>
+            <span><strong>ENTER</strong> Crack It</span>
+            <span><strong>SPACE</strong> Hint</span>
+            <span><strong>M</strong> Mute</span>
+            <span><strong>R</strong> Restart</span>
+          </div>
+          <button id="btn-start" type="button" class="btn-primary btn-lg">OPEN THE VAULT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYING SCREEN -->
+    <section id="screen-play" class="screen">
+      <header class="hud-bar">
+        <div class="hud-left">
+          <div class="brand-mini">VOWEL VAULT</div>
+          <div class="level-pill">
+            <span id="hud-word-num">WORD 1</span>
+            <span class="sep">·</span>
+            <span id="hud-level-name">LEVEL 1 · VAULT ENTRY</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="score-label">SCORE</div>
+          <div id="hud-score" class="score-value">0</div>
+          <div id="hud-best" class="best-value">BEST 0</div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-locks" class="locks-group" aria-label="Vault locks remaining"></div>
+          <div id="hud-streak" class="streak-badge">STREAK ×1</div>
+          <button id="btn-mute" type="button" class="btn-ghost btn-sm">SOUND: ON (M)</button>
+        </div>
+      </header>
+
+      <main class="play-stage">
+        <div id="golden-banner" class="golden-banner">★ GOLDEN WORD — 2× POINTS + FREE HINT TOKEN ★</div>
+
+        <div class="timer-wrap">
+          <div class="timer-track">
+            <div id="timer-fill" class="timer-fill"></div>
+          </div>
+          <div id="timer-text" class="timer-text">14.0s</div>
+        </div>
+
+        <div class="vault-board">
+          <div class="skeleton-wrap">
+            <div id="skeleton-row" class="skeleton-row"></div>
+            <div id="points-popup" class="points-popup"></div>
+          </div>
+
+          <div class="clue-bar">
+            <span id="clue-category" class="category-chip">FOOD</span>
+            <span id="clue-text" class="clue-text">Curved yellow fruit you peel</span>
+          </div>
+
+          <div id="answer-row" class="answer-row"></div>
+          <div id="feedback-line" class="feedback-line">Type the full word to crack the vault!</div>
+
+          <div class="action-row">
+            <button id="btn-hint" type="button" class="btn-secondary">
+              REVEAL VOWEL <span id="hint-cost-label" class="cost-tag">-15 PTS</span>
+            </button>
+            <button id="btn-clear" type="button" class="btn-ghost">CLEAR</button>
+            <button id="btn-crack" type="button" class="btn-primary">CRACK IT (ENTER)</button>
+          </div>
+        </div>
+
+        <div id="onscreen-keyboard" class="onscreen-keyboard" aria-label="On-screen keyboard"></div>
+      </main>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="screen-end" class="screen">
+      <div class="end-card">
+        <div class="kicker">VAULT SEALED</div>
+        <h2>GAME OVER</h2>
+        <div class="end-score-hero">
+          <span class="end-score-label">FINAL SCORE</span>
+          <span id="end-score" class="end-score-val">0</span>
+          <span class="end-best-line">BEST SCORE: <strong id="end-best">0</strong></span>
+        </div>
+
+        <div class="tally-grid">
+          <div class="tally-box">
+            <span class="tally-label">WORDS CRACKED</span>
+            <span id="end-cracked" class="tally-num">0</span>
+          </div>
+          <div class="tally-box">
+            <span class="tally-label">BEST STREAK</span>
+            <span id="end-streak" class="tally-num">×1</span>
+          </div>
+          <div class="tally-box">
+            <span class="tally-label">ACCURACY</span>
+            <span id="end-accuracy" class="tally-num">100%</span>
+          </div>
+          <div class="tally-box">
+            <span class="tally-label">BEST WORD</span>
+            <span id="end-best-word" class="tally-num tally-word">—</span>
+          </div>
+        </div>
+
+        <button id="btn-restart" type="button" class="btn-primary btn-lg">PLAY AGAIN (R)</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
